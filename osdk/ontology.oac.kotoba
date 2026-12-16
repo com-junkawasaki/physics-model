@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/physics-model
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.physicsmodel.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/physics-model")
+  (:iri-base "https://itonami.cloud/ns/physics-model#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :physics-model/FormalTheorem
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :physics-model/entityId)
+    (:required [:physics-model/entityId :physics-model/theoremName :physics-model/sourceFile :physics-model/isProven :physics-model/proofComplexity :physics-model/lastVerifiedAt])
+    (:invariant "A ConstraintSelectedState must satisfy the constraint equation C psi = 0 and must be invariant under certified internal clock changes.")
+    (:meaning "Represents the whole state abstraction C psi = 0, encoding the constraint-selected physical state in the relational framework."))
+
+  (class :physics-model/PhysicalAxiom
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :physics-model/entityId)
+    (:required [:physics-model/entityId :physics-model/axiomName :physics-model/axiomCategory :physics-model/isBackgroundFree :physics-model/dependencyCount :physics-model/formulationDate])
+    (:invariant "RelationalCausalTime must be consistent with the entropy arrow direction and must remain invariant under gauge transformations.")
+    (:meaning "Encodes the relational causal time ordering that agrees with the entropy arrow, ensuring temporal consistency across coarse-grained relation"))
+
+  (class :physics-model/ResonantMode
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :physics-model/entityId)
+    (:required [:physics-model/entityId :physics-model/modeLabel :physics-model/gammaValue :physics-model/isStable :physics-model/poleImaginaryPart :physics-model/reproducibilityScore])
+    (:invariant "BornProbabilityBound values must be normalized, finite, and bounded within [0, 1] for all measurable outcomes.")
+    (:meaning "Encapsulates the normalized finite Born probabilities and their bounds, ensuring probabilistic consistency in the model."))
+
+  (class :physics-model/RelationGraph
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :physics-model/entityId)
+    (:required [:physics-model/entityId :physics-model/graphLabel :physics-model/nodeCount :physics-model/edgeCount :physics-model/isCoarseGrained :physics-model/lastModifiedAt])
+    (:invariant "CoarseGrainingInvariant must hold for all relation graphs, ensuring non-embedded labelled structure is preserved under coarse graining.")
+    (:meaning "Guarantees that sound coarse graining preserves the relational structure and does not introduce embedding artifacts."))
+
+  (class :physics-model/OpenObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :physics-model/entityId)
+    (:required [:physics-model/entityId :physics-model/obligationName :physics-model/obligationCategory :physics-model/isResolved :physics-model/relatedAxiomCount :physics-model/registeredAt])
+    (:invariant "ThermalEntropyArrow must agree with the direction of relational causal time in all coarse-grained configurations.")
+    (:meaning "Models the thermal entropy arrow that agrees with relational causal time, linking thermodynamic and relational temporal directions."))
+
+  (class :physics-model/GaugeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :physics-model/entityId)
+    (:required [:physics-model/entityId :physics-model/recordLabel :physics-model/isGaugeInvariant :physics-model/clockGaugeOffset :physics-model/cellGluingApplied])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An Inc-RQM gauge-invariant relative record reused from the Inc-RQM project, encoding relational measurement outcomes."))
+
+  (relation :physics-model/provesAxiom
+    (:from :physics-model/FormalTheorem)
+    (:to :physics-model/PhysicalAxiom)
+    (:foreign-key :physics-model/entityId))
+
+  (relation :physics-model/exhibitsResonantMode
+    (:from :physics-model/RelationGraph)
+    (:to :physics-model/ResonantMode)
+    (:foreign-key :physics-model/entityId))
+
+  (relation :physics-model/constrainsObligation
+    (:from :physics-model/PhysicalAxiom)
+    (:to :physics-model/OpenObligation)
+    (:foreign-key :physics-model/entityId))
+
+  (relation :physics-model/encodesGaugeRecord
+    (:from :physics-model/FormalTheorem)
+    (:to :physics-model/GaugeRecord)
+    (:foreign-key :physics-model/entityId))
+
+  (relation :physics-model/validatesMode
+    (:from :physics-model/GaugeRecord)
+    (:to :physics-model/ResonantMode)
+    (:foreign-key :physics-model/entityId))
+
+  (cross-relation :physics-model/physicsModelToRepositoryAnchor
+    (:from :physics-model/FormalTheorem)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :physics-model/repositoryAnchorId))
+
+  (cross-relation :physics-model/physicsModelToCanonicalParent
+    (:from :physics-model/FormalTheorem)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :physics-model/canonicalTargetId))
+
+  (action :physics-model/verify-theorem
+    (:target :physics-model/FormalTheorem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-run Lean 4 verification on a formal theorem and update its isProven status and lastVerifiedAt timestamp."))
+
+  (action :physics-model/classify-resonant-mode
+    (:target :physics-model/ResonantMode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recompute the stability classification (Gamma=0 stable vs Gamma>0 resonant) and update poleImaginaryPart and reproducibilityScore."))
+
+  (action :physics-model/register-open-obligation
+    (:target :physics-model/OpenObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new open physical obligation that the current axioms do not derive, linking it to relevant axioms."))
+
+  (action :physics-model/coarse-grain-graph
+    (:target :physics-model/RelationGraph)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply sound coarse graining to a relation graph, updating isCoarseGrained and edge/node counts."))
+
+  (action :physics-model/apply-cell-gluing
+    (:target :physics-model/GaugeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply Inc cell-gluing cancellation to a gauge record and update cellGluingApplied status."))
+
+)
