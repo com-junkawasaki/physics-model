@@ -1,0 +1,18 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/physics-model
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.physicsmodel.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/physics-model")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 1)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 10486)
+    (:md/sha256 "f7aefee4825d2dcd4a1b683b33f14da33b3f8c0f6a2a8d8d3251f5ac0943492c"))
+
+)

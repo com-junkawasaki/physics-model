@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-physics-model-v1",
+  "ontologyApiName": "comJunkawasakiPhysicsModel",
+  "ontologySha256": "fef07e07baced294bb0a1bf25257064d65566626915aaa7b7161fa6dd03af394",
+  "ontologyMetadataSha256": "2cfe4026f10f9313d8a3dec23540166d894e5639b3a21ace941b7d68f73b0745",
+  "sdkTreeSha256": "3e1b84ba5b648faf8f5006563de6cfb9a66f41d97254fa03f16eb14dda7df91d",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "dcd05880522dbf0ab70a2e88e08f70868c538a349f137917c9702ce9ce8bc34e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "16123df6dd0e105d242c21bde6ea477ce35fe741ce9c22e7b6d245eb5de0ee61"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "85e60c327d60f89b822393ee08228b9385819bd97083fef7595cfdf26fd6827e"
+    },
+    {
+      "path": "sdk/ontology/actions/applyCellGluing.ts",
+      "sha256": "3ccd9cc4d159bb2df451440fd13c53c8ab7ceb2622b891a4dd899a6882412db2"
+    },
+    {
+      "path": "sdk/ontology/actions/classifyResonantMode.ts",
+      "sha256": "1244a413ba04da6dfdc3ae4b51a3142e5ebfe959729c581c12373a4917d719f3"
+    },
+    {
+      "path": "sdk/ontology/actions/coarseGrainGraph.ts",
+      "sha256": "0ebaab1dfc3c9fb2758c6cceb59d540ee8d862b0603a7e4b83182cbc8cc417ff"
+    },
+    {
+      "path": "sdk/ontology/actions/registerOpenObligation.ts",
+      "sha256": "589c2926ac6382ce13562f97711726820b1e4a0594ff4f92d22a86ed60bf7ec2"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyTheorem.ts",
+      "sha256": "98bbeb76a75aa0c636cbae643bd33ddb76ae20dace5508198ab7bfd54a0cded7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "feb6f5c795c97a472871aa05db8b44b55e5af0eee8f96c423f6d0e12f207afb6"
+    },
+    {
+      "path": "sdk/ontology/objects/FormalTheorem.ts",
+      "sha256": "fad68603eb7d3ee103741c0e0ec40409ecfa20e2ddeeae735068ab6a48700acc"
+    },
+    {
+      "path": "sdk/ontology/objects/GaugeRecord.ts",
+      "sha256": "94d57d884d0088d8cd057f07c294f347b21ac95adc1f18c25a4a90cda1b076be"
+    },
+    {
+      "path": "sdk/ontology/objects/OpenObligation.ts",
+      "sha256": "1a7e3e884cdfaaa2a76c99ac62a2813bc863dd33bb2759f11a180a71c6b2e359"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysicalAxiom.ts",
+      "sha256": "b78a2c37fe8d0f0d7833ca9473152dca442dd8a8eb307d9b756707b5f8cae2e3"
+    },
+    {
+      "path": "sdk/ontology/objects/RelationGraph.ts",
+      "sha256": "17d149b0aa6b8841f8835f2b1a2bbab00be25bd2bde0801e53796b29ee8526da"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "61657c4eba7a8e9f975e19fe7e566d65f42f06ea71c277597b5d095348864316"
+    },
+    {
+      "path": "sdk/ontology/objects/ResonantMode.ts",
+      "sha256": "5eedc9770a0c28e376772583700d312d0914e206c9c1a40709f2926862905501"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "c4c4c169eeb3a6010a0daf8de14c6efc46ee99fe3e97278418e19f1d6d68a30f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
